@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+
+  frontend:
+    build: ./pds-connect-main   # ✅ correct path
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - ration-net
+
+  backend:
+    build: ./Backend            # ✅ correct path
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/rationdb
+    depends_on:
+      - mongo
+    networks:
+      - ration-net
+
+  mongo:
+    image: mongo
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - ration-net
+
+volumes:
+  mongo_data:
+
+networks:
+  ration-net:
